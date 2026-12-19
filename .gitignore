@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+/ios/DerivedData/
+/.android-tools/
+
+# Local packages, signing material and environment settings
+*.apk
+*.aab
+*.ipa
+/ShadowThief-iOS-project.zip
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env
+.env.*
+!.env.example
