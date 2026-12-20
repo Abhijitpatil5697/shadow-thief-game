@@ -20,7 +20,7 @@ export class Enemy {
   constructor(type, right) {
     Object.assign(this, enemies[type], { type, max: enemies[type].hp })
     this.x = right ? world.width - this.size / 2 : this.size / 2
-    this.range = type === 'King' ? 74 : ai.range
+    this.range ??= ai.range
     this.enter('SPAWN', ai.spawn)
   }
   enter(state, timer = 0) {
@@ -28,6 +28,10 @@ export class Enemy {
     this.timer = timer
   }
   step(dt, shadows) {
+    if (this.state === 'ATTACK' && !this.delivered) {
+      this.delivered = true
+      return true
+    }
     if ((this.timer -= dt) > 0) return
     switch (this.state) {
       case 'SPAWN':
@@ -50,12 +54,12 @@ export class Enemy {
         break
       }
       case 'PREPARE_ATTACK':
-        this.enter('ATTACK')
+        this.enter('ATTACK', ai.active)
+        this.delivered = false
         break
       case 'ATTACK':
-        // Leave ATTACK before signaling a strike so Run resolves it exactly once.
         this.enter('RECOVER', ai.recover)
-        return true
+        break
     }
   }
 }

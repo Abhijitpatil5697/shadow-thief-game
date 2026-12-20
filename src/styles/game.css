@@ -177,13 +177,13 @@ footer button {
   text-transform: capitalize;
   border-color: #deb880;
 }
-footer button:nth-child(4) {
+footer button:nth-child(5) {
   margin-left: auto;
 }
 footer.reverse {
   flex-direction: row-reverse;
 }
-footer.reverse button:nth-child(4) {
+footer.reverse button:nth-child(5) {
   margin-left: 0;
   margin-right: auto;
 }
@@ -194,16 +194,46 @@ body {
   touch-action: none;
   -webkit-user-select: none;
 }
-#root {
-  --w: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
-  --h: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  width: var(--w);
-  height: var(--h);
-  margin: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-main {
-  width: min(var(--w), calc(var(--h) * 16 / 9));
+/* Keep the interface sized to the original playfield and let scenery reach the screen edges. */
+@media (orientation: landscape) {
+  .stage,
+  section,
+  .home {
+    inset: auto;
+    width: 100vw;
+    height: 100dvh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+  }
+  .home {
+    padding-left: max(6%, env(safe-area-inset-left));
+    padding-top: calc(50dvh - 18cqw);
+  }
+  .hud,
+  footer {
+    left: calc(50% - 50vw + max(3vw, env(safe-area-inset-left)));
+    right: calc(50% - 50vw + max(3vw, env(safe-area-inset-right)));
+  }
+  .hud {
+    top: max(3%, env(safe-area-inset-top));
+  }
+  footer {
+    bottom: max(2%, env(safe-area-inset-bottom));
+  }
+  footer button {
+    width: min(
+      8cqw,
+      calc(
+        (
+            100dvw - max(3vw, env(safe-area-inset-left)) -
+              max(3vw, env(safe-area-inset-right)) - 6.6cqw
+          ) /
+          12
+      )
+    );
+  }
 }
 footer button.ready {
   background: #773858;

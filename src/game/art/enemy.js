@@ -1,7 +1,35 @@
+import { ai } from '../config/enemies'
 import { world } from '../config/gameConstants'
 export function drawEnemy(g, e) {
-  const { x, size: s, color, aim, range } = e,
+  const recoil =
+    e.state === 'HURT'
+      ? Math.sin((Math.PI * e.timer) / ai.hurt) * e.recoil * 10
+      : 0
+  const x = e.x + recoil
+  const { size: s, color, aim, range } = e,
     y = world.floor
+  const preparing = e.state === 'PREPARE_ATTACK'
+  const striking = e.state === 'ATTACK'
+  const recovering = e.state === 'RECOVER'
+  if (preparing || striking || recovering) {
+    const side = Math.sign(aim - x) || 1
+    const lift = preparing ? 1 - e.timer / e.windup : 0
+    const reach = striking
+      ? 1
+      : recovering
+        ? Math.max(0, 1 - (ai.recover - e.timer) * 4)
+        : 0
+    const handX = (x + side * s * 0.58) * (1 - reach) + aim * reach
+    const handY = y - s * (0.44 + lift * 0.78) * (1 - reach) + reach * 12
+    const elbowX = x + side * s * 0.54,
+      elbowY = y - s * (0.56 + 0.27 * lift)
+    g.lineStyle(13, 0x241535)
+      .lineBetween(x, y - s * 0.55, elbowX, elbowY)
+      .lineBetween(elbowX, elbowY, handX, handY)
+    g.fillStyle(color).fillCircle(handX, handY, s * 0.15)
+    if (striking)
+      g.lineStyle(5, 0xffd088).strokeEllipse(aim, y + 12, range * 2, 30)
+  }
   g.fillStyle(0x180d26).fillEllipse(x, y - s / 2, s * 0.76, s)
   g.lineStyle(2, color).strokeEllipse(x, y - s / 2, s * 0.76, s)
   if (e.state === 'HURT')

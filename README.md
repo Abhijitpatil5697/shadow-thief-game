@@ -17,11 +17,14 @@ Production caches the game after a successful first load on localhost or HTTPS. 
 | Walk | A / D or left and right arrows |
 | Jump | W / Up Arrow or tap Jump while grounded |
 | Move primary lantern | Q / E or drag |
+| Dodge | Shift or Dodge button |
 | Punch / Shield | Space / F |
 | Kick / Flash | Z / X |
 | Blade / Shrink | C / V |
 | Blast / Freeze | B / N |
 | Pause or resume | Escape |
+
+From level 2, tap Kick during Punch for a combo or while airborne for a jump kick. See [combat timing](docs/GAME_DESIGN.md#combat-animation-and-timing).
 
 On touchscreens hold the on-screen arrows and powers. Drag the primary light to adjust its height. Settings can swap the controls. Later levels unlock additional abilities. Spend gold in Shadow powers to reduce cooldowns.
 

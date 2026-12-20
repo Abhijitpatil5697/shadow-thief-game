@@ -176,8 +176,22 @@ function thief(c) {
 
 export function environment(scene, level) {
   const base = scene.add.image(0, 0, 'forest').setOrigin(0)
+  const tint = [0xffffff, 0xffffff, 0xffbda5, 0x80dfff, 0xa492ef, 0xff9988][
+    level || 0
+  ]
+  base.setTint(tint)
+  // Mirror the forest at its seams. Only the central bridge is a physics platform.
+  for (const x of [-world.width, world.width]) {
+    scene.add.image(x, 0, 'forest').setOrigin(0).setFlipX(true).setTint(tint)
+    scene.add.image(x, world.floor, 'bridge').setOrigin(0).setFlipX(true)
+  }
+  scene.add.image(0, 0, 'forest').setOrigin(0, 1).setFlipY(true).setTint(tint)
+  scene.add
+    .image(0, world.height, 'bridge')
+    .setOrigin(0)
+    .setFlipY(true)
+    .setScale(1, 2)
   if (!level || level === 1) return
-  base.setTint([0, 0, 0xffbda5, 0x80dfff, 0xa492ef, 0xff9988][level])
   const g = scene.add.graphics()
   if (level === 5) {
     g.fillStyle(0x1d0e30).fillCircle(867, 207, 96)

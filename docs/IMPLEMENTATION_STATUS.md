@@ -2,15 +2,21 @@
 
 All 14 phases are implemented. Run npm ci and npm run dev, or follow README.md for offline production play.
 
+## Animation-driven combat and Android 1.2
+
+Implemented a shared articulated rig, projected joints, attack timing, hit zones, single-hit tracking, buffered combinations, airborne kicks, movement, dodge, recoil, enemy slams and terminal poses. The optional hero sheet uses the simulation clock. Existing power unlocks remain in place. See [combat timing](GAME_DESIGN.md#combat-animation-and-timing).
+
+The signed debug APK ShadowThief-1.2.apk matches the previous certificate. Native assets synced for both platforms. No physical device or iOS compilation test was performed. All 38 Vitest tests, the production build and both Chrome suites passed on the final run. The combined browser test previously timed out on portrait rotation. It passed after waiting for the remounted canvas and polling layout independently of animation frames. Check real phone rotation and tune timing on devices before release. Production JavaScript is 1.67 MB (402 kB gzip), above Vite's warning threshold.
+
 ## Jumping extension complete
 
-JumpSystem uses Phaser Arcade floor contacts and gravity, with launch speed and gravity in gameConstants.js. InputSystem and GameControls support W, Up Arrow and a multi-touch Jump button. GameScene animates a separate image for rise, fall and landing. Run passes altitude to shadowMath for each light. Enemy AI and damage continue to use the rendered ground polygons. Shield and Punch follow the airborne thief.
+JumpSystem uses Phaser Arcade floor contacts and gravity, with launch speed and gravity in gameConstants.js. InputSystem and GameControls support W, Up Arrow and a multi-touch Jump button. GameScene animates a separate rig for rise, fall and landing. Run passes altitude to shadowMath for each light. Enemy AI and damage continue to use the rendered ground polygons. Shield and Punch follow the airborne thief.
 
 New tests cover grounded launch, midair rejection, landing, both projection directions, concurrent combat and damage from a second shadow. Chrome passed keyboard and simulated multi-touch checks with movement, Jump, Punch and Shield. Physical devices remain unverified.
 
 ## Latest verification
 
-All 26 Vitest tests passed, including five simulated campaign victories. Production build passed with a 1.65 MB JavaScript chunk warning (397 kB gzip). Chrome desktop and emulated mobile tests passed offline reload, controls, pause on blur, restart and resize without console errors. Desktop verified defeat and saved records. Mobile exercised simultaneous movement and shield input. The offline cache lookup and rapid resume/blur race found in the first browser checks were corrected.
+All 38 Vitest tests passed, including five simulated campaign victories. Production build passed with a 1.67 MB JavaScript chunk warning (402 kB gzip). Chrome desktop and emulated mobile tests passed offline reload, controls, pause on blur, restart and resize without console errors. Desktop verified defeat and saved records. Mobile exercised simultaneous movement and shield input. The offline cache lookup and rapid resume/blur race found in the first browser checks were corrected.
 
 ## Limitations and next steps
 
@@ -68,3 +74,11 @@ Capacitor 7 with Swift Package Manager generated ios/App/App.xcodeproj. Producti
 ## Android test APK
 
 ShadowThief-debug.apk version 1.0 built successfully with Capacitor 7, Gradle 8.11.1 and Java 21. Package com.shadowthief.game targets SDK 35 with minimum SDK 23. APK v1 and v2 signatures verified and the bundled production assets matched dist byte for byte. All 26 unit tests and Chrome desktop and touch checks passed. Physical installation and Android WebView gameplay still need validation. See [Android instructions](ANDROID.md).
+
+## Fullscreen landscape update
+
+Android 1.1 uses the previous debug signing certificate. Phaser EXPAND centers the 1280 × 720 playfield and extends scenery to the viewport edges. Drag input uses camera world coordinates. All 26 unit tests, desktop and emulated mobile browser checks, production build and APK verification passed. Physical device testing remains pending. iOS assets synced without native compilation.
+
+## Dark shadow palette
+
+The web renderer uses a near-black silhouette and keeps the gold active attack outline. All 38 tests and the production build passed. Visually checked in mobile Chrome emulation. Existing APK 1.2 predates the palette change.

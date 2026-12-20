@@ -53,6 +53,8 @@ it('permits movement and Punch while airborne and leaves both shadows vulnerable
   e.x = 900
   r.step(0.02, new Set(['right', 'punch']), 100)
   expect(r.x).toBeGreaterThan(640)
+  expect(e.hp).toBe(60)
+  for (let i = 0; i < 7; i++) r.step(0.02, new Set(), 100)
   expect(e.hp).toBe(40)
   expect(r.shadows).toHaveLength(2)
   e.aim = r.shadows[1][5].x

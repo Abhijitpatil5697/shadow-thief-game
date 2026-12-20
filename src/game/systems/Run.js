@@ -1,3 +1,4 @@
+import { interrupt, locomotion, sample } from './AnimationSystem'
 import { levels } from '../config/levelConfig'
 import { combat } from './CombatSystem'
 import { Enemy } from '../entities/Enemy'
@@ -9,6 +10,10 @@ const empty = new Set()
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
 export class Run {
   constructor(level = 1, unlocked = level, upgrades = {}) {
+    this.speed = hero.speed
+    this.dodge = this.guardTime = this.walkTime = 0
+    this.phase = 'ground'
+    this.impacts = []
     this.level = level
     this.unlocked = unlocked
     this.upgrades = upgrades
@@ -31,6 +36,13 @@ export class Run {
     this.immune = this.attack = this.shield = this.time = 0
     this.state = 'idle'
   }
+  projectShadows() {
+    this.shadows = this.lights
+      .filter((l) => l.active)
+      .map((light) =>
+        project(this.x, light, this.active.shrink ? 0.25 : 1, this.altitude),
+      )
+  }
   get score() {
     return this.points + Math.floor(this.time) * rewards.second
   }
@@ -48,20 +60,21 @@ export class Run {
       return
     }
     if (this.immune > 0 || this.shield > 0 || this.result) return
+    interrupt(this, 'hurt')
+    this.attackZones = []
+    this.animation = sample(this)
     this.immune = immunity
     if (--this.lives === 0) this.result = 'lost'
   }
   // Advance one frame with elapsed seconds, action names and feet height above the bridge.
-  step(dt, keys, altitude = 0) {
+  step(dt, keys, altitude = 0, phase = altitude > 0 ? 'jump' : 'ground') {
     if (this.result) return
     this.altitude = altitude
     this.immune = Math.max(0, this.immune - dt)
     this.time += dt
-    const direction = Number(keys.has('right')) - Number(keys.has('left'))
-    this.facing = direction || this.facing
-    this.state = direction ? 'moving' : 'idle'
+    const velocity = locomotion(this, dt, keys, phase)
     this.x = clamp(
-      this.x + direction * hero.speed * dt,
+      this.x + velocity * dt,
       hero.margin,
       world.width - hero.margin,
     )
@@ -91,11 +104,7 @@ export class Run {
       )
     }
     // Share one projection per active light across attacks, targeting and rendering.
-    this.shadows = this.lights
-      .filter((l) => l.active)
-      .map((light) =>
-        project(this.x, light, this.active.shrink ? 0.25 : 1, altitude),
-      )
+    this.projectShadows()
     // Resolve player hits first so a defeated or interrupted enemy cannot strike this frame.
     combat(this, dt, keys)
     for (const e of this.enemies)
@@ -114,8 +123,13 @@ export class Run {
       this.drops = []
     }
     // Flash suspends enemy timers only. Player cooldowns and survival time still advance.
-    if (this.active.flash) return
-    for (const enemy of this.enemies)
-      if (enemy.step(dt, this.shadows)) this.strike(enemy)
+    if (!this.active.flash)
+      for (const enemy of this.enemies)
+        if (enemy.step(dt, this.shadows)) this.strike(enemy)
+    if (this.result) {
+      interrupt(this, this.result === 'won' ? 'victory' : 'death')
+      this.attackZones = []
+      this.animation = sample(this)
+    }
   }
 }

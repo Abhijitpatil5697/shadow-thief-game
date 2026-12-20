@@ -9,6 +9,20 @@ export const enemies = {
     color: 0x936aff,
     resistance: 0.2,
   },
-  King: { hp: 300, speed: 118, windup: 1.1, size: 144, color: 0xffbe49 },
+  King: {
+    range: 74,
+    hp: 300,
+    speed: 118,
+    windup: 1.1,
+    size: 144,
+    color: 0xffbe49,
+  },
 }
-export const ai = { spawn: 0.6, idle: 0.2, recover: 1.6, hurt: 0.32, range: 34 }
+export const ai = {
+  spawn: 0.6,
+  idle: 0.2,
+  recover: 1.6,
+  hurt: 0.32,
+  range: 34,
+  active: 0.16,
+}

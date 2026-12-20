@@ -47,8 +47,11 @@ it('keeps Punch ready when pressed early and hits on contact', () => {
   r.step(0.02, keys)
   expect(r.cool.punch).toBe(0)
   for (let i = 0; i < 300 && !r.cool.punch; i++) r.step(0.02, keys)
-  expect(r.enemies[0].hp).toBe(40)
+  expect(r.animation.phase).toBe('windup')
+  expect(r.enemies[0].hp).toBe(60)
   expect(r.cool.punch).toBe(3)
+  for (let i = 0; i < 7; i++) r.step(0.02, keys)
+  expect(r.enemies[0].hp).toBe(40)
 })
 it('buffers one early tap, then waits for another input', () => {
   const r = new Run()
@@ -69,6 +72,8 @@ it.each([-1, 1])(
     const e = r.enemies[0]
     e.x = r.x + side * 90
     r.step(0.01, new Set(['punch']))
+    expect(e.hp).toBe(60)
+    for (let i = 0; i < 7; i++) r.step(0.02, new Set())
     expect(e.hp).toBe(40)
     expect(r.facing).toBe(side)
     expect(e.x).toBe(r.x + side * 120)

@@ -121,6 +121,8 @@ it('scores survival and perfect clear once', () => {
   r.enemies[0].hp = 20
   r.enemies[0].x = r.x
   r.step(0.01, new Set(['punch']))
+  expect(r.score).toBe(10)
+  for (let i = 0; i < 7; i++) r.step(0.02, new Set())
   expect(r.score).toBe(360)
   expect(r.coins).toBe(1)
   r.step(1, new Set())

@@ -1,4 +1,6 @@
 const keys = {
+  ShiftLeft: 'dodge',
+  ShiftRight: 'dodge',
   KeyW: 'jump',
   ArrowUp: 'jump',
   KeyA: 'left',

@@ -112,17 +112,20 @@ export default function App() {
             <GameControls bus={bus} hud={hud} left={save.leftHand} />
           )}
           {state === 'running' &&
-          (hud.punchDamage ||
+          (hud.combo ||
+            hud.punchDamage ||
             hud.aiming ||
             (bus.level === 1 && hud.time < 5)) ? (
             <div className="hint" role="status">
-              {hud.punchDamage
-                ? `Punch hit · −${hud.punchDamage} HP · ${hud.hitHp}/${hud.hitMax} left`
-                : hud.aiming
-                  ? hud.punch
-                    ? 'Punch queued · Recharging'
-                    : 'Punch queued · Aim your shadow at a foe'
-                  : 'Drag the lantern to aim your shadow · Hold Punch to attack'}
+              {hud.combo
+                ? 'Combo · +25% damage'
+                : hud.punchDamage
+                  ? `Punch hit · −${hud.punchDamage} HP · ${hud.hitHp}/${hud.hitMax} left`
+                  : hud.aiming
+                    ? hud.punch
+                      ? 'Punch queued · Recharging'
+                      : 'Punch queued · Aim your shadow at a foe'
+                    : 'Drag the lantern to aim your shadow · Hold Punch to attack'}
             </div>
           ) : null}
           {['paused', 'won', 'lost'].includes(state) && (

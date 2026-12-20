@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  for (const mobile of [false, true]) {
+  for (const mobile of process.env.TOUCH_ONLY ? [true] : [false, true]) {
     const page = await browser.newPage({
       isMobile: mobile,
       hasTouch: mobile,
@@ -56,7 +56,17 @@ try {
       await page.keyboard.press('ArrowUp')
       await phase('jump')
       await page.keyboard.up('d')
+      // Reset enemy distance so the queued-tap check starts outside airborne reach.
+      await click('Pause')
+      await click('Restart')
+      await button('punch').waitFor()
     }
+    const viewport = page.viewportSize()
+    const bounds = await canvas.boundingBox()
+    assert.ok(
+      Math.abs(bounds.width - viewport.width) < 2 &&
+        Math.abs(bounds.height - viewport.height) < 2,
+    )
     if (mobile) await click('punch')
     else await page.keyboard.press('Space')
     await page.getByText(/Punch queued/).waitFor()
@@ -109,15 +119,34 @@ try {
     await click('Home')
     await click('Settings')
     await button('Sound effects Off').waitFor()
+    // Returning home mounts a new Phaser instance. Rotate after its canvas exists.
+    await canvas.waitFor()
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.waitForFunction(() => {
-      const rect = document.querySelector('canvas')?.getBoundingClientRect()
-      return (
-        rect &&
-        Math.abs(rect.width - 390) < 2 &&
-        Math.abs(rect.height - 219) < 2
+    await page
+      .waitForFunction(
+        () => {
+          const rect = document.querySelector('canvas')?.getBoundingClientRect()
+          return (
+            rect &&
+            Math.abs(rect.width - 390) < 2 &&
+            Math.abs(rect.height - 219) < 2
+          )
+        },
+        undefined,
+        { polling: 100 },
       )
-    })
+      .catch(async (error) => {
+        console.log(
+          await page.evaluate(() => [
+            innerWidth,
+            innerHeight,
+            ...['main', '.stage', 'canvas'].map((s) =>
+              document.querySelector(s)?.getBoundingClientRect().toJSON(),
+            ),
+          ]),
+        )
+        throw error
+      })
     const box = await canvas.boundingBox()
     assert.ok(Math.abs(box.width - 390) < 2 && Math.abs(box.height - 219) < 2)
     assert.deepEqual(errors, [])

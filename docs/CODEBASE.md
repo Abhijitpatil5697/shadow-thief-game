@@ -20,7 +20,7 @@ For a first read, follow [App.jsx](../src/App.jsx) → [GameCanvas.jsx](../src/c
 
 [main.jsx](../src/main.jsx) mounts React in StrictMode. App creates a session containing an ID and a fresh event bus. Starting a level, restarting or returning home replaces both. GameCanvas defers creation by one animation frame so the temporary development mount can cancel it. Cleanup removes its subscription and destroys the Phaser game.
 
-[gameConfig.js](../src/game/config/gameConfig.js) registers the bus before boot and sets Arcade gravity and FIT scaling. [BootScene](../src/game/scenes/BootScene.js) starts [PreloadScene](../src/game/scenes/PreloadScene.js), which generates local textures and starts GameScene. A session with no level renders the menu backdrop and skips gameplay input. The menu screens share that backdrop.
+[gameConfig.js](../src/game/config/gameConfig.js) registers the bus before boot and sets Arcade gravity and EXPAND scaling. [BootScene](../src/game/scenes/BootScene.js) starts [PreloadScene](../src/game/scenes/PreloadScene.js), which generates local textures and starts GameScene. A session with no level renders the menu backdrop and skips gameplay input. The menu screens share that backdrop.
 
 ## React and Phaser messages
 
@@ -58,11 +58,11 @@ World coordinates use a 1280 × 720 canvas. X increases rightward, Y increases d
 
 ### Follow a Hunter strike
 
-The enemy transitions through SPAWN, IDLE and CHASE_SHADOW. It selects the nearest reachable shadow point and stores it in `aim` when PREPARE_ATTACK starts. The warning stays fixed. At impact, ATTACK switches to RECOVER before signaling Run. `Run.strike` checks all current shadows against that strip. A miss earns dodge points. Shield or immunity blocks an overlapping strike. Otherwise one life is lost. Body contact alone never enters this damage path.
+The enemy transitions through SPAWN, IDLE and CHASE_SHADOW. It selects the nearest reachable shadow point and stores it in `aim` when PREPARE_ATTACK starts. The warning stays fixed. ATTACK signals Run once, then switches to RECOVER after the active interval. `Run.strike` checks all current shadows against that strip. A miss earns dodge points. Shield or immunity blocks an overlapping strike. Otherwise one life is lost. Body contact alone never enters this damage path.
 
 ### Follow a Punch
 
-A fresh press queues one strike. Holding the control permits repeats on cooldown. The reach check combines a short range on both sides of the thief with every active shadow. The hit set tracks enemy objects for one activation so overlapping shadows cannot double damage. Impact positions are recorded before knockback. [punch.js](../src/game/art/punch.js) draws a mirrored fist for each impact. The HUD reports the most recent hit.
+A fresh press queues one strike. Holding the control permits repeats on cooldown. The reach check combines a short range on both sides of the projected feet with every active shadow. The hit set tracks enemy objects for one activation so overlapping shadows cannot double damage. Impact positions are recorded before knockback. [fighter.js](../src/game/art/fighter.js) draws the body, mirrored pose, projected joints and attack zones from [AnimationSystem](../src/game/systems/AnimationSystem.js) and [rig.js](../src/game/art/rig.js). The HUD reports the most recent hit.
 
 ## Common changes
 
@@ -71,7 +71,7 @@ A fresh press queues one strike. Holding the control permits repeats on cooldown
 | Tune a level | Edit [levelConfig.js](../src/game/config/levelConfig.js). The wave cycles until the goal is met. Limit caps simultaneous enemies. Verify the campaign simulations. |
 | Add an enemy | Define stats in [enemies.js](../src/game/config/enemies.js), add the type to a wave and draw it in [enemy.js](../src/game/art/enemy.js). Check attack range, warning time and recovery. |
 | Add a power | Set its ID, level, display key, duration and cooldown in [powers.js](../src/game/config/powers.js). Map the actual key code in InputSystem. Implement special effects in combat or Run and describe them in [Menu.jsx](../src/components/Menu.jsx). Check the full touch row at maximum unlocks. |
-| Change jump feel | Tune gravity and launch velocity together. Keep [jump.js](../src/game/art/jump.js) on the separate visual image so scaling cannot resize the collider. Check both landing and shadow position. |
+| Change jump feel | Tune gravity and launch velocity together. Keep [rig.js](../src/game/art/rig.js) separate from the Arcade collider. Check both landing and shadow position. |
 | Replace art | Start with [manifest.js](../src/game/art/manifest.js) and [forest.js](../src/game/art/forest.js). The manifest describes assets. Preload currently paints the forest, bridge and thief. Dynamic effects are drawn separately. Preserve texture keys, dimensions and anchors. |
 | Change layout | Edit [game.css](../src/styles/game.css) and React components. Verify safe areas, reversed controls and landscape sizing. Keep CSS dimensions out of world calculations. |
 

@@ -5,10 +5,15 @@ export default function GameControls({ bus, hud, left }) {
     left: { key: 'A' },
     right: { key: 'D' },
     jump: { key: 'W' },
+    dodge: { key: 'Shift' },
     ...powers,
   }
   return (
-    <footer className={left ? 'reverse' : ''}>
+    <footer
+      data-action={hud.action}
+      data-phase={hud.combatPhase}
+      className={left ? 'reverse' : ''}
+    >
       {Object.entries(controls).map(([key, p]) =>
         p.level > bus.unlocked ? null : (
           <button

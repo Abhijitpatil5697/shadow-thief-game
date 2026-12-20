@@ -42,3 +42,23 @@ Punch reaches 92 world units on either side of the thief plus the full projected
 Press W, ↑ or the on-screen Jump button while standing on the bridge. Release and press again after landing for another jump. Holding never repeats and airborne presses are discarded. Walking and all shadow powers remain available during flight. The placeholder character stretches on ascent, tilts forward on descent and compresses briefly on landing.
 
 The initial vertical velocity is −510 logical pixels per second and gravity is 950 pixels per second squared. The shadow's feet shift away from each light as the thief rises. Its silhouette lengthens up to the projection limit and stays on the bridge. Landing restores the normal projection. Jumping can move a shadow out of a committed strike, but any shadow still overlapping the strike takes normal damage.
+
+## Combat animation and timing
+
+Walk for the first 0.18 seconds of directional movement, then run automatically. Shift or the Dodge button performs a grounded sidestep for 0.32 seconds. Hold a direction to dash that way, or release movement to backstep. Dodge recharges in 1.5 seconds. It moves the projected shadow and grants no immunity.
+
+An attack first draws back, then strikes, then returns to stance. Only the gold ground area deals damage. A foe can leave it before contact. A strike can touch multiple enemies but can hit each enemy only once across all active frames and light sources.
+
+| Move | Input | Unlock | Wind-up / active / recovery in seconds | Base damage | Cooldown |
+|---|---|---:|---|---:|---:|
+| Punch | Space | 1 | 0.12 / 0.14 / 0.16 | 20 | 3 s |
+| Kick | Z | 2 | 0.14 / 0.15 / 0.16 | 30 | 4 s |
+| Jump kick | W or ↑ then Z in flight | 2 | 0.10 / 0.20 / 0.15 | 30 | Same as Kick |
+| Sword slash | C or Blade | 3 | 0.18 / 0.19 / 0.18 | 50 | 6 s |
+| Shadow blast | B or Blast | 4 | 0.23 / 0.25 / 0.17 | 75 | 8 s |
+
+Use the matching buttons on touchscreens. Tap Punch to queue a strike or hold to repeat. Punch sweeps both sides of the projected feet. Jumping shifts that sweep away from the thief. Kick in flight extends the leading leg. Blade sweeps a sword through an arc. Blast charges between the hands and expands along each shadow.
+
+**Combo example.** Start Punch and press Kick during the attack or within 0.32 seconds after recovery. The second move deals 25% more damage, rounded to the nearest whole point after resistance. The reverse order also works. Both moves must be unlocked and ready. Taking damage breaks the chain. Shield can protect an ongoing attack without replacing its pose.
+
+Enemies lift a striking arm during the warning and slam it down at the locked target. A player hit interrupts that attack. Damage makes the thief recoil. At the end of the attempt the thief falls or raises both arms before the results screen appears.

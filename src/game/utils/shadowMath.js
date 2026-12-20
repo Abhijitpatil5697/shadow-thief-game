@@ -44,3 +44,14 @@ export function project(x, light, scale = 1, altitude = 0) {
     [0, 10],
   ].map(([t, y]) => ({ x: start + (end - start) * t, y: world.floor + y }))
 }
+
+// Project the exact joint sample used by the body renderer into the ground lane.
+// Heights follow the light axis. Lateral motion separates the limbs in depth.
+export function projectPose(joints, polygon) {
+  const start = polygon[0].x,
+    span = polygon[5].x - start
+  return joints.map(([dx, h]) => [
+    Math.max(0, Math.min(world.width, start + (span * h) / 100 + dx * 0.72)),
+    world.floor + 17 + dx * 0.22 - h * 0.035,
+  ])
+}

@@ -64,9 +64,11 @@ export default function Menu({ screen, show, start, save, setSave }) {
               shadow hits cost hearts.
             </p>
             <p>
-              Walk over coins. Clear the wave to bank remaining drops. Escape
-              pauses. On phones hold the arrows and power buttons together. The
-              moving lantern accepts small corrections.
+              Shift or Dodge sidesteps. From level 2, chain Punch and Kick (Z),
+              or kick in the air. Walk over coins. Clear the wave to bank
+              remaining drops. Escape pauses. On phones hold the arrows and
+              power buttons together. The moving lantern accepts small
+              corrections.
             </p>
           </>
         )}

@@ -12,7 +12,7 @@ export function gameConfig(parent, bus) {
     scale: {
       width: world.width,
       height: world.height,
-      mode: Phaser.Scale.FIT,
+      mode: Phaser.Scale.EXPAND,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
     physics: {

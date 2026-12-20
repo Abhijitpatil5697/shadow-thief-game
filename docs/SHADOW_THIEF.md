@@ -25,6 +25,7 @@ After losing a heart, the thief flashes and has 1.5 seconds of protection. Losin
 |---|---|---|
 | Walk | A / D or ← / → | Hold a direction |
 | Jump | W or ↑ | Tap Jump |
+| Dodge | Shift | Tap Dodge |
 | Move the primary lantern | Q / E horizontally, drag to change height | Drag the lantern |
 | Use a power | Press its key from the table below | Tap or hold its button |
 | Pause | Escape or the pause icon | Tap the pause icon |
@@ -49,7 +50,7 @@ Powers become available when you unlock their level. Times below are in seconds 
 | Blast | 4 | B | 75 damage | 0.65 | 8 |
 | Freeze | 5 | N | Stops lantern movement | 4 | 10 |
 
-Each damaging move can hit several enemies, once each per activation. Kick, Blade and Blast require shadow overlap. Punch adds 92 world units of reach on both sides of the thief. **Hit now** means a target is in range. A countdown means the power is recharging.
+Each damaging move can hit several enemies, once each per activation. Kick, Blade and Blast require shadow overlap. Punch adds 92 world units of reach on both sides of the projected feet. **Hit now** means a target is in range. A countdown means the power is recharging.
 
 Open **Shadow powers** from Home to buy upgrades. Each rank costs three gold and reduces the base cooldown by 5%, up to three ranks per power. A fully upgraded Shield recharges in 8.5 seconds.
 
@@ -95,7 +96,7 @@ The game saves overall and per-level high scores, gold, unlocked and completed l
 - **Why did I lose a heart while jumping?** Check where the shadow landed when the timer expired. Shield protects it while you are airborne.
 - **Why is Punch queued?** Move closer or put the lantern on the opposite side of the thief from the target. Wait for any remaining cooldown.
 - **Where did my progress go?** Reopen the same address in the same browser profile. Changing the hostname, port or protocol creates a separate storage location.
-- **Why is the phone view small?** The game preserves a 16∶9 landscape canvas. Rotate the phone for larger controls.
+- **Why is the phone view small?** Landscape fills the screen while keeping the playfield centered. Rotate the phone for larger controls.
 
 ## Run the game
 
