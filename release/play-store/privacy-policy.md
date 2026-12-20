@@ -24,4 +24,4 @@ The game uses Android app storage and disables Android backup. Anyone with acces
 
 For privacy questions contact ShadowForge Games using the developer support email on the Shadow Thief Google Play listing.
 
-Support email — [REPLACE WITH PUBLIC SUPPORT EMAIL]
+Support email — abhijitpatil5697@gmail.com

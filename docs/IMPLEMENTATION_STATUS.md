@@ -104,3 +104,11 @@ ShadowThief-1.0.apk is the only remaining local APK. Version code 1 includes cur
 12. Checked closed-test policy and prepared private onboarding, reporting and two header-only CSV templates. No testers enrolled.
 13. Prepared the 22-step manual Console guide, including access, rating and first publication timing. No Console actions taken.
 14. Added and cross-linked release, security, policy, testing and publishing documents. Final lint 0 errors and 13 warnings after legacy backup exclusion. Revalidated debug bundle, web asset equality, absence of native libraries, all ten PNG dimensions and copy limits. The touch combat test timed out waiting for punch after earlier attacks. Resetting the encounter before the combo isolated target availability and passed twice. Signing, on-device QA, contact and hosting, Console declarations, closed testing and review remain pending.
+
+## Signing follow-up
+
+Approved first upload key created outside Git. Signed 1.0.0 (1) verified with scripts/verify-bundle.py. See RELEASE_READINESS_REPORT.md for checksums. Key backup, device QA, public email, policy hosting and Console work remain.
+
+## Store materials
+
+Added the confirmed support email to the public policy and listing. The recruitment message is ready to share privately. No invitations sent.

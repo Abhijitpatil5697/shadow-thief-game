@@ -1,5 +1,7 @@
 # Shadow Thief
 
+Support email — abhijitpatil5697@gmail.com
+
 ShadowForge Games · English · Free · Game / Action · Offline single player
 
 Your Shadow Is Your Weapon. Your Shadow Is Your Weakness.

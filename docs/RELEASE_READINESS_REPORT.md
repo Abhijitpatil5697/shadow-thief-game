@@ -20,10 +20,20 @@ The existing Capacitor architecture and game rules remain. The merged release ma
 | Chrome production preview | Desktop and touch offline reload, settings, input, pause, game over, restart, save and rotation passed on standalone run after a concurrent timeout. Simulated Android lifecycle events, reset and privacy navigation passed. |
 | Game captures | Eight 1280 × 720 mobile-layout screenshots, including combat, multiple shadows, Eclipse King and first-stage victory. Later stages used unlocked local test data. Boss completion and a full fresh-save playthrough remain manual. |
 | Android | Sync, Gradle clean, host unit tests in both variants, debug APK and instrumented APK assembly succeeded. Host Android test is a template arithmetic smoke check. Device instrumentation not run. Release lint has 0 errors and 13 warnings covering fixed landscape, legacy resources, drawable density/duplication and Gradle currency. |
-| Packaging | Debug bundle validated with bundletool 1.18.2. Debug web assets matched dist and no native .so files were present. Release packaging correctly rejected absent credentials. No signed production AAB, final certificate, size or checksum available. |
+| Packaging | Debug bundle validated with bundletool 1.18.2. Debug web assets matched dist and no native .so files were present. Release packaging correctly rejected absent credentials. After approval, the signed release passed bundletool, signature, upload certificate, release manifest, asset and native library checks. |
 
 Vite warns about the main chunk. Gradle reports flat directory repositories and dependency compiler warnings. Review [performance](PERFORMANCE_REPORT.md) and [device checks](MOBILE_TESTING.md). Large displays can override requested orientation. Art is original procedural release artwork pending visual approval.
 
-**Hold upload.** Confirm upload key, run [release verification](ANDROID_RELEASE_GUIDE.md), complete physical QA, publish the corrected privacy notice, review declarations and finish account verification. Closed testing and production access remain external. See [launch gates](RELEASE_CHECKLIST.md).
+**Hold upload.** Back up the upload key, complete physical QA, publish the corrected privacy notice, review declarations and finish account verification. Closed testing and production access remain external. See [launch gates](RELEASE_CHECKLIST.md).
 
 The touch combat suite passed twice after isolating the punch and kick combo in a fresh encounter. An earlier run timed out waiting for punch after other attacks.
+
+## Verified release · 1.0.0 (1)
+
+Gradle clean bundleRelease succeeded after signing approval. All 44 tests passed again. Local artifact android/app/build/outputs/bundle/release/app-release.aab archived as release/android/ShadowThief-1.0.0-1.aab outside build outputs. Both are Git-ignored.
+
+- Size 6,881,631 bytes
+- Bundle SHA-256 `e6ee1e3fd0205ff0160f1622ad93fe2006e85af52c9c8930768d4c4f130cd7b5`
+- Upload certificate SHA-256 `B4:5A:34:BD:AB:F5:AC:B9:23:09:CC:03:1A:11:98:2C:BC:80:E0:55:C7:79:53:D4:9F:07:FE:43:23:13:E2:B5`
+
+Compare the upload certificate in Play Console after upload. No submission made.
