@@ -9,7 +9,8 @@
 - [ ] Check Play-generated installation and device coverage.
 - [ ] Complete the physical [device sheet](MOBILE_TESTING.md), including offline launch and lifecycle. Inspect UI and art on real screens.
 - [x] Add the public support address to the policy and listing. Prepare the [tester invitation](../release/play-store/tester-invitation.txt).
-- [ ] Verify public policy hosting and confirm support mailbox.
+- [x] Verified [public policy](https://abhijitpatil5697.github.io/shadow-thief-game/) against the release HTML.
+- [ ] Confirm support mailbox.
 - [ ] Finish account verification and independently confirm declarations, target audience and asset rights.
 - [ ] Run closed testing, resolve issues and obtain production access.
 - [ ] Review countries and production release, submit manually, verify live install and monitor vitals.

@@ -112,3 +112,5 @@ Approved first upload key created outside Git. Signed 1.0.0 (1) verified with sc
 ## Store materials
 
 Added the confirmed support email to the public policy and listing. The recruitment message is ready to share privately. No invitations sent.
+
+[Privacy policy](https://abhijitpatil5697.github.io/shadow-thief-game/) published from gh-pages. Public HTTPS returned 200 and matched the release HTML byte for byte. Play Console entry pending.

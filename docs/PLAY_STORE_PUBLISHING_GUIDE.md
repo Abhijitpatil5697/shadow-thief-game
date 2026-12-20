@@ -11,7 +11,7 @@ All Console, hosting and account actions below require the developer. Nothing ha
 7. Open Testing → Closed testing, create a draft release, upload only the verified release AAB and add release-notes.txt. Check target SDK, version and device availability. A debug package is unsuitable.
 8. Complete Main store listing with [store materials](../release/play-store/store-listing.md), descriptions and a monitored support email.
 9. Upload app-icon.png, feature-graphic.png and reviewed gameplay screenshots for phones. Review previews and Console requirements for other supported screens.
-10. Publish the corrected [privacy page](../release/play-store/privacy-policy.html) and enter its public HTTPS address in App content. Verify from a signed-out phone.
+10. Enter the [live privacy policy URL](https://abhijitpatil5697.github.io/shadow-thief-game/) in App content. Verify from a signed-out phone.
 11. Complete [Data safety](DATA_SAFETY.md) using the final build and all active versions.
 12. Use the [IARC guide](../release/play-store/content-rating-guide.md), complete the questionnaire and review ratings.
 13. Select the actual target age groups. Consider 13–15, 16–17 and 18+ only if consistent with intended audience and local rules.
