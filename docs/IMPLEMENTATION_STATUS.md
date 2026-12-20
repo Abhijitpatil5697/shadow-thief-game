@@ -82,3 +82,25 @@ Android 1.1 uses the previous debug signing certificate. Phaser EXPAND centers t
 ## Dark shadow palette
 
 The web renderer uses a near-black silhouette and keeps the gold active attack outline. All 38 tests and the production build passed. Visually checked in mobile Chrome emulation. Existing APK 1.2 predates the palette change.
+
+## Android version reset
+
+ShadowThief-1.0.apk is the only remaining local APK. Version code 1 includes current combat and dark shadows. All 38 tests passed. Production assets matched the signed debug package and the signing certificate was preserved. Physical installation remains untested.
+
+## Google Play release work · 1.0.0 (1)
+
+1. Baseline recorded in RELEASE_READINESS_REPORT.md before changes. 38 tests and Vite build passed. API, signing, assets, lifecycle and dependency findings pending.
+2. Configured Android 36/36/23 and AGP 8.10.1. Kept com.shadowthief.game. Disabled WebView debugging, mixed content and backup, removed unneeded provider, Internet and Google Services wiring. Back and background events added. Final merged manifest and device behavior pending.
+3. Release Java compilation and 44 Vitest checks passed. Added quota, malformed save, round trip and enemy cap tests. No gameplay changes. Device interruptions and audio output pending.
+4. Reduced particle load on low core counts, reused power entries and disabled redundant Phaser audio. Build and 44 tests passed. Device profiling pending.
+5. Generated adaptive foreground on shadow_night, round and legacy icons, Android splash resources and 512 px store icon. PNG dimensions checked. Launcher mask testing pending.
+6. Checked 1024 × 500 feature graphic and seven 1280 × 720 Chrome captures including punch, kick and Eclipse. Confirm device parity before upload.
+   An eighth capture shows a first-stage victory through real keyboard input.
+7. Store title, tagline, copy and release notes prepared. Checked length limits and upgrade claims against the menu. Developer audience review pending.
+8. Checked dependencies and source for transfers. Settings now contains the offline privacy text. Build passed. Public contact, hosting and declarations pending.
+9. Added private path signing, fail-closed packaging and a non-overwriting key helper. Shell syntax and ignore checks passed. Upload key decision pending.
+10. Passed 44 Vitest tests, React lifecycle, touch combat and browser smoke tests (desktop/touch passed standalone after concurrent timeout), both Gradle host variants, debug and Android test assembly and release lint. See MOBILE_TESTING.md for outstanding checks.
+11. bundleRelease stopped at packageReleaseBundle because no upload key was configured. No production artifact verified. Bundletool 1.18.2 accepted the separate debug bundle. Added explicit transfer exclusions, themed monochrome and legacy masks.
+12. Checked closed-test policy and prepared private onboarding, reporting and two header-only CSV templates. No testers enrolled.
+13. Prepared the 22-step manual Console guide, including access, rating and first publication timing. No Console actions taken.
+14. Added and cross-linked release, security, policy, testing and publishing documents. Final lint 0 errors and 13 warnings after legacy backup exclusion. Revalidated debug bundle, web asset equality, absence of native libraries, all ten PNG dimensions and copy limits. The touch combat test timed out waiting for punch after earlier attacks. Resetting the encounter before the combo isolated target availability and passed twice. Signing, on-device QA, contact and hosting, Console declarations, closed testing and review remain pending.

@@ -9,6 +9,8 @@ export function gameConfig(parent, bus) {
     parent,
     type: Phaser.AUTO,
     banner: false,
+    audio: { noAudio: true }, // AudioService owns the only Web Audio context.
+    fps: { target: 60, limit: 60 },
     scale: {
       width: world.width,
       height: world.height,

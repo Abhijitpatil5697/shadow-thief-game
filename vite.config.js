@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 export default {
   base: './',
+  esbuild: {drop: ['debugger'],pure: ['console.log','console.debug','console.warn']},
   plugins: [
     {
       name: 'offline',

@@ -4,7 +4,7 @@ Use this guide to trace a feature from input to rendering, decide where a change
 
 ## Start here
 
-Use Node.js 20.11 or a compatible newer release and npm. From the repository root, run `npm ci` and `npm run dev`. Open the address printed by Vite. The game runs entirely in the browser.
+Use Node.js 22.12 or a compatible newer release and npm. From the repository root, run `npm ci` and `npm run dev`. Open the address printed by Vite. The game runs entirely in the browser.
 
 For a first read, follow [App.jsx](../src/App.jsx) → [GameCanvas.jsx](../src/components/GameCanvas.jsx) → [GameScene.js](../src/game/scenes/GameScene.js) → [Run.js](../src/game/systems/Run.js). These files answer four questions in order. Which session is active? Who owns the renderer? What happens on a frame? Which rules change the outcome?
 

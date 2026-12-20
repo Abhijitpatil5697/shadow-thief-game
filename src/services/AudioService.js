@@ -22,3 +22,7 @@ export function melody() {
   const id = setInterval(() => note(song[i++ % song.length], 1.6), 800)
   return () => clearInterval(id)
 }
+
+export function suspend() {
+  if (audio?.state === 'running') audio.suspend().catch(() => {})
+}

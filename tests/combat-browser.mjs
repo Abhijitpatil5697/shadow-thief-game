@@ -43,10 +43,11 @@ try {
     await action(move)
     await action('idle')
   }
-  await page
-    .getByRole('button', { name: 'kick', exact: true })
-    .getByText('Z', { exact: true })
-    .waitFor()
+  // Earlier attacks can kill the right-hand hunter. Start the combo with
+  // a fresh target so CPU timing cannot leave the punch waiting out of range.
+  await tap('Pause')
+  await tap('Restart')
+  await action('idle')
   await tap('punch')
   await action('punch')
   await tap('kick')

@@ -1,0 +1,9 @@
+# Security and privacy review · 1.0.0
+
+Reviewed React and game sources, save validation, Web Audio, dependencies, Capacitor configuration, native bridge, generated plugin list and merged release manifest. No account service, network gameplay, location, device identifiers, advertising, analytics or third-party telemetry integration identified. Runtime packages are React, Phaser and Capacitor. The generated Capacitor plugin list is empty. Web service worker registration excludes native platforms. The browser preview uses HTTP locally. The packaged Android app loads assets from the WebView local origin.
+
+The launcher activity is exported for Android launch. The only requested permission in the merged release manifest is the package-specific signature permission for internal receivers. No INTERNET, advertising ID, location, storage, microphone or camera permission. Removed the unused file provider and Google services build integration. Cleartext traffic, mixed content, WebView debugging and Capacitor logs are disabled. Backup and data extraction exclusions protect the local save. This does not encrypt scores against a device owner. No remote password handling exists.
+
+Updated Vitest and pinned tar for the build CLI on Node 22. The final npm install reported zero known vulnerabilities. This is a point-in-time npm advisory check, not an exhaustive audit of Gradle dependencies, platform WebView vulnerabilities or actual network traffic. Recheck dependencies and inspect Play SDK warnings before release.
+
+The private signing path is outside Git. No release key identified. Missing credentials stop bundle packaging. Restrict local files, keep encrypted backups and verify the certificate with Play. Before upload, inspect final manifest and bundled resources, check Play pre-launch tests and complete device verification. Revisit declarations whenever SDKs or data handling change.

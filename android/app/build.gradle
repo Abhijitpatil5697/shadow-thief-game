@@ -1,14 +1,31 @@
 apply plugin: 'com.android.application'
 
+// Only paths are configurable here. Keep password material out of Gradle arguments.
+def privateDir = new File(System.getProperty("user.home"), ".config/shadow-thief")
+def uploadStore = file(System.getenv("ST_UPLOAD_STORE") ?: new File(privateDir, "shadow-thief-upload.jks"))
+def storeSecret = file(System.getenv("ST_UPLOAD_PASSWORD_FILE") ?: new File(privateDir, "store.password"))
+def keySecret = file(System.getenv("ST_KEY_PASSWORD_FILE") ?: storeSecret)
+def canSign = uploadStore.isFile() && storeSecret.isFile() && keySecret.isFile()
+
 android {
+    signingConfigs {
+        if (canSign) {
+            upload {
+                storeFile uploadStore
+                storePassword storeSecret.readLines("UTF-8").first()
+                keyAlias System.getenv("ST_UPLOAD_ALIAS") ?: "shadow-thief"
+                keyPassword keySecret.readLines("UTF-8").first()
+            }
+        }
+    }
     namespace "com.shadowthief.game"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.shadowthief.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.2"
+        versionCode 1
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -18,6 +35,8 @@ android {
     }
     buildTypes {
         release {
+            if (canSign) signingConfig signingConfigs.upload
+            debuggable false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -44,11 +63,11 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
-try {
-    def servicesJSON = file('google-services.json')
-    if (servicesJSON.text) {
-        apply plugin: 'com.google.gms.google-services'
+// Fail closed even if bundleRelease was requested via an aggregate Gradle task.
+tasks.configureEach { task ->
+    if (!canSign && task.name in ["packageReleaseBundle", "packageRelease", "signReleaseBundle", "bundleRelease"]) {
+        task.doFirst {
+            throw new GradleException("Upload signing files missing. See docs/ANDROID_SIGNING_GUIDE.md")
+        }
     }
-} catch(Exception e) {
-    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }

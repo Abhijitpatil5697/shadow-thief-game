@@ -243,3 +243,10 @@ footer button.ready {
 footer button[aria-disabled='true'] {
   opacity: 0.6;
 }
+
+section article {
+  box-sizing: border-box;
+  max-height: 94dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+}

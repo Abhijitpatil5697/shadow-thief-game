@@ -2,11 +2,11 @@
 
 Your Shadow Is Your Weapon. Your Shadow Is Your Weakness.
 
-Play five levels in landscape. Drag the lantern away from the enemy so your purple shadow reaches them. Lower the lantern to stretch it. Hold Punch to attack on cooldown. A red strip marks a committed strike. Get your shadow clear before the gold timer expires or activate Shield.
+Play five levels in landscape. Drag the lantern away from the enemy so your dark shadow reaches them. Lower the lantern to stretch it. Hold Punch to attack on cooldown. A red strip marks a committed strike. Get your shadow clear before the gold timer expires or activate Shield.
 
 ## Run
 
-Use Node 20.11+ and npm. Run `npm ci` then `npm run dev`. Open the printed URL and choose Play. Use `npm test` for Vitest and `npm run build` for the production files in dist/. Run `npm run preview -- --host 127.0.0.1` to test locally.
+Use Node 22.12+ and npm. Run `npm ci` then `npm run dev`. Open the printed URL and choose Play. Use `npm test` for Vitest and `npm run build` for the production files in dist/. Run `npm run preview -- --host 127.0.0.1` to test locally.
 
 Production caches the game after a successful first load on localhost or HTTPS. Reopen the same URL offline. Scores, gold and progression are saved in this browser on this origin when a run ends. Returning home early or restarting abandons the current run. Settings and upgrade purchases save immediately. Reset progress in Settings.
 
@@ -37,3 +37,9 @@ See [iOS build instructions](ios/BUILD.md). Run `npm run ios:sync` to update bun
 ## Android
 
 [Install or rebuild the Android test APK](docs/ANDROID.md).
+
+## Google Play candidate
+
+ShadowForge Games · Android 1.0.0 (1) · com.shadowthief.game
+
+Start with the [audit](docs/RELEASE_READINESS_REPORT.md), [checklist](docs/RELEASE_CHECKLIST.md) and [build guide](docs/ANDROID_RELEASE_GUIDE.md). Review the [store listing](release/play-store/store-listing.md), [privacy policy](docs/PRIVACY_POLICY.md), [Data Safety](docs/DATA_SAFETY.md), [closed test plan](docs/CLOSED_TESTING_GUIDE.md) and [publishing steps](docs/PLAY_STORE_PUBLISHING_GUIDE.md). Keep signing material and real tester details outside the repository.

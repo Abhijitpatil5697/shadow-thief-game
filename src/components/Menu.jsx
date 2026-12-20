@@ -1,3 +1,4 @@
+import privacy from '../../docs/PRIVACY_POLICY.md?raw'
 import { validate } from '../services/StorageService'
 import React from 'react'
 import { levels } from '../game/config/levelConfig'
@@ -72,6 +73,18 @@ export default function Menu({ screen, show, start, save, setSave }) {
             </p>
           </>
         )}
+        {screen === 'Privacy policy' &&
+          privacy
+            .trim()
+            .split('\n\n')
+            .slice(1)
+            .map((part) =>
+              part.startsWith('## ') ? (
+                <h3 key={part}>{part.slice(3)}</h3>
+              ) : (
+                <p key={part}>{part}</p>
+              ),
+            )}
         {screen === 'Settings' && (
           <>
             <button
@@ -81,6 +94,9 @@ export default function Menu({ screen, show, start, save, setSave }) {
               }}
             >
               Reset progress
+            </button>
+            <button onClick={() => show('Privacy policy')}>
+              Privacy policy
             </button>
             {Object.entries({
               music: 'Music',

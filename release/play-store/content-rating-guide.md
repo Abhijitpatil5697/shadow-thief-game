@@ -1,0 +1,3 @@
+# IARC preparation
+
+Choose Game and give a monitored contact email. Disclose frequent player-controlled stylized fantasy combat with punches, kicks, blade strikes, blast attacks, damage reactions, defeat and a boss. Identify the humanoid hero and nonrealistic foes accurately. Review dark imagery and threat prompts. No realistic gore, sex, gambling, drugs, strong language, online interaction, paid random items or real-money purchases identified. Answer the exact prompts after playing all stages. Review regional ratings before acceptance. A proposed teen audience does not determine the IARC result.

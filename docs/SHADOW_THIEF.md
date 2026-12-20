@@ -100,7 +100,7 @@ The game saves overall and per-level high scores, gold, unlocked and completed l
 
 ## Run the game
 
-Use Node.js 20.11 or a compatible newer version and npm. From the project root, run the following commands.
+Use Node.js 22.12 or a compatible newer version and npm. From the project root, run the following commands.
 
 ```sh
 npm ci

@@ -7,6 +7,7 @@ import { overlaps } from '../utils/collisionUtils'
 import { world } from '../config/gameConstants'
 import { ai } from '../config/enemies'
 
+const powerEntries = Object.entries(powers)
 const clamp = (x) => Math.max(0, Math.min(world.width, x))
 const alternate = (a, b) =>
   (a === 'punch' && b === 'kick') || (a === 'kick' && b === 'punch')
@@ -91,7 +92,7 @@ function resolve(r, e) {
 }
 export function combat(r, dt, keys) {
   r.guardTime += dt
-  for (const [key, p] of Object.entries(powers)) {
+  for (const [key, p] of powerEntries) {
     if (p.level > r.unlocked) continue
     r.cool[key] = Math.max(0, (r.cool[key] || 0) - dt)
     r.active[key] = Math.max(0, (r.active[key] || 0) - dt)

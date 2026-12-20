@@ -4,7 +4,7 @@ import GameControls from './components/GameControls'
 import { createBus } from './game/EventBus'
 import { levels, unlock } from './game/config/levelConfig'
 import { load, persist } from './services/StorageService'
-import { enable, melody, note } from './services/AudioService'
+import { enable, melody, note, suspend } from './services/AudioService'
 import Menu from './components/Menu'
 
 export default function App() {
@@ -17,8 +17,32 @@ export default function App() {
   const [hud, update] = useState({})
   const [state, status] = useState('loading')
   useEffect(() => {
-    if (save.music && state === 'running') return melody()
-  }, [save.music, state])
+    if (save.music && state === 'running' && screen === 'Play') return melody()
+  }, [save.music, state, screen])
+  useEffect(() => {
+    function back(event) {
+      if (screen === 'Home') return
+      event.preventDefault()
+      if (screen !== 'Play') show('Home')
+      else if (state === 'running' || state === 'paused') bus.emit('toggle')
+      else if (state === 'won' || state === 'lost') start()
+    }
+    function background() {
+      suspend()
+      bus.emit('toggle', 'pause')
+    }
+    function visibility() {
+      if (document.hidden) background()
+    }
+    window.addEventListener('shadow-back', back)
+    window.addEventListener('shadow-background', background)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      window.removeEventListener('shadow-back', back)
+      window.removeEventListener('shadow-background', background)
+      document.removeEventListener('visibilitychange', visibility)
+    }
+  }, [bus, screen, state, id, save])
   useEffect(
     () =>
       bus.on('sound', (hz) => {

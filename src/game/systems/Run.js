@@ -47,6 +47,7 @@ export class Run {
     return this.points + Math.floor(this.time) * rewards.second
   }
   collect() {
+    if (!this.drops.length) return
     this.drops = this.drops.filter((x) => {
       if (Math.abs(this.x - x) > rewards.pickup) return true
       this.coins++
@@ -114,7 +115,7 @@ export class Run {
         this.drops.push(e.x)
       }
     this.collect()
-    this.enemies = this.enemies.filter((e) => e.state !== 'DEAD')
+    if (this.enemies.some(e=>e.state==='DEAD')) this.enemies = this.enemies.filter((e) => e.state !== 'DEAD')
     if (this.kills === goal) {
       this.result = 'won'
       this.points +=

@@ -16,3 +16,11 @@ dist/
 .env
 .env.*
 !.env.example
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+key.properties
+*.password
+/private-testers/

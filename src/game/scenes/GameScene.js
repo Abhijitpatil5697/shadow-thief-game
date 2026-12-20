@@ -41,7 +41,7 @@ export default class GameScene extends Phaser.Scene {
       .image(center, world.spawnY, 'thief')
       .setCollideWorldBounds(true)
     this.physics.add.collider(this.player, platform)
-    this.motes = Array.from({ length: 48 }, () =>
+    this.motes = Array.from({ length: navigator.hardwareConcurrency <= 4 ? 20 : 48 }, () =>
       this.add.circle(
         Math.random() * world.width,
         300 + Math.random() * 250,
